@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yuda Bi</title>
-  <meta name="description" content="Yuda Bi studies what indirect observations can reveal about hidden structure, in latent-variable models such as ICA, partially observed stochastic dynamics, and brain-imaging analysis.">
+  <meta name="description" content="Yuda Bi studies how indirect observations reveal hidden structure in signals, brain networks, physical systems and molecules, and how communication and privacy limit inference.">
   <meta name="author" content="Yuda Bi">
   <link rel="canonical" href="https://yuda-bi.com/">
 
@@ -13,20 +13,22 @@
   <meta property="og:site_name" content="Yuda Bi">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Yuda Bi">
-  <meta property="og:description" content="Yuda Bi studies what indirect observations can reveal about hidden structure, in latent-variable models such as ICA, partially observed stochastic dynamics, and brain-imaging analysis.">
-  <meta property="og:image" content="https://yuda-bi.com/assets/og-card.png">
+  <meta property="og:description" content="Yuda Bi studies how indirect observations reveal hidden structure in signals, brain networks, physical systems and molecules, and how communication and privacy limit inference.">
+  <meta property="og:image" content="https://yuda-bi.com/assets/og-research.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Yuda Bi: what indirect observations can reveal about hidden structure">
+  <meta property="og:image:alt" content="Yuda Bi’s six research topics, from source separation to generative sampling">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Yuda Bi">
-  <meta name="twitter:description" content="Yuda Bi studies what indirect observations can reveal about hidden structure, in latent-variable models such as ICA, partially observed stochastic dynamics, and brain-imaging analysis.">
-  <meta name="twitter:image" content="https://yuda-bi.com/assets/og-card.png">
-  <meta name="twitter:image:alt" content="Yuda Bi: what indirect observations can reveal about hidden structure">
+  <meta name="twitter:description" content="Yuda Bi studies how indirect observations reveal hidden structure in signals, brain networks, physical systems and molecules, and how communication and privacy limit inference.">
+  <meta name="twitter:image" content="https://yuda-bi.com/assets/og-research.png">
+  <meta name="twitter:image:alt" content="Yuda Bi’s six research topics, from source separation to generative sampling">
 
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css?v=20261105b">
+  <link rel="icon" href="assets/orbit.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css?v=20261227">
   <link rel="stylesheet" href="assets/visitor-stats.css?v=20261103a">
+  <link rel="stylesheet" href="assets/notes.css?v=20261227">
+  <script defer src="assets/research.js?v=20261227"></script>
   <script defer src="assets/visitor-stats.js?v=20261103a"></script>
 
   <script type="application/ld+json">
@@ -50,7 +52,11 @@
       "Independent component analysis",
       "Blind source separation",
       "Stochastic thermodynamics",
-      "Neuroimaging"
+      "Neuroimaging",
+      "Statistical learning",
+      "Distributed estimation",
+      "Generative sampling",
+      "Molecular modeling"
     ],
     "sameAs": [
       "https://scholar.google.com/citations?user=yclnpogAAAAJ",
@@ -61,86 +67,365 @@
   }
   </script>
 </head>
-<body>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></symbol>
+    <symbol id="email" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="scholar" viewBox="0 0 24 24"><path d="m1 9 11-6 11 6-11 6Zm4 3v5q7 6 14 0v-5M22 10v6"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .75a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.69-3.87-1.36-3.87-1.36-.53-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.25.45-2.28 1.18-3.09-.11-.29-.51-1.46.12-3.04 0 0 .96-.31 3.16 1.18a11.05 11.05 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.84 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.06.78 2.14v3.17c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .75Z"/></symbol>
+    <symbol id="orcid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.3"/><path d="M7.4 10v7m0-10.2v.1M11 7h2a5 5 0 0 1 0 10h-2z"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2" fill="currentColor" stroke="none"/><path stroke="white" stroke-width="2.3" stroke-linecap="butt" d="M7 10v8m0-12v2m4 2v8m0-4.5a3 3 0 0 1 6 0V18"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+  </svg>
+
 <div class="page">
+  <header class="masthead">
+    <a href="#top" class="home" aria-label="Yuda Bi home"><svg class="mark" viewBox="0 0 60 46" width="56" height="43" fill="none" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="1.45"><ellipse cx="29" cy="23" rx="25" ry="8.4" transform="rotate(-56 29 23)"/><ellipse cx="29" cy="23" rx="25" ry="8.4" transform="rotate(-47 29 23)"/><ellipse cx="29" cy="23" rx="25" ry="8.4" transform="rotate(-38 29 23)"/><ellipse cx="29" cy="23" rx="25" ry="8.4" transform="rotate(-29 29 23)"/><ellipse cx="29" cy="23" rx="25" ry="8.4" transform="rotate(-20 29 23)"/><ellipse cx="29" cy="23" rx="25" ry="8.4" transform="rotate(-11 29 23)"/><ellipse cx="29" cy="23" rx="25" ry="8.4" transform="rotate(-2 29 23)"/><ellipse cx="29" cy="23" rx="25" ry="8.4" transform="rotate(7 29 23)"/><ellipse cx="29" cy="23" rx="25" ry="8.4" transform="rotate(16 29 23)"/></g>
+      <circle cx="47" cy="9" r="3.8" fill="#fb541d" stroke="white" stroke-width="1.6"/>
+    </svg></a>
+    <nav aria-label="Main">
+      <a class="research-link" href="#research">Research</a>
+      <a class="papers-link" href="#papers">Papers</a>
+      <a class="about-link" href="#about">About</a>
+      <a class="book-link" href="ica/index.html"><svg class="icon" aria-hidden="true"><use href="#book"/></svg> ICA Book <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+    </nav>
+  </header>
 
-<header class="intro" id="top">
-  <img class="portrait" src="assets/avatar.jpg" width="120" height="120" alt="Portrait of Yuda Bi">
-  <div class="intro-text">
-    <h1>Yuda Bi</h1>
-    <p class="affil">Ph.D. in Computer Science &middot; TReNDS Center, Atlanta</p>
-    <ul class="links" aria-label="Contact and profiles">
-      <li><a href="mailto:ybi3@gsu.edu">Email</a></li>
-      <li><a href="https://scholar.google.com/citations?user=yclnpogAAAAJ&amp;hl=en">Google Scholar</a></li>
-      <li><a href="https://github.com/yudabitrends">GitHub</a></li>
-      <li><a href="https://orcid.org/0000-0003-0385-8363">ORCID</a></li>
-      <li><a href="https://www.linkedin.com/in/yudabi/">LinkedIn</a></li>
+  <div class="profile">
+    <div class="avatar"><img src="assets/avatar.jpg" alt="Yuda Bi" width="480" height="480"></div>
+    <div class="identity">
+      <h1>Yuda Bi</h1>
+      <p class="position">Ph.D. in Computer Science <span>·</span> <a href="https://trendscenter.org/">TReNDS Center, Atlanta</a></p>
+    </div>
+    <p class="interest">I study what indirect observations can reveal about <em>hidden structure</em> in signals, physical systems and the brain.</p>
+    <ul class="profiles" aria-label="Contact and profiles">
+      <li><a href="mailto:ybi3@gsu.edu"><svg class="icon" aria-hidden="true"><use href="#email"/></svg> Email</a></li>
+      <li><a href="https://scholar.google.com/citations?user=yclnpogAAAAJ&amp;hl=en"><svg class="icon" aria-hidden="true"><use href="#scholar"/></svg> Google Scholar</a></li>
+      <li><a href="https://github.com/yudabitrends"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> GitHub</a></li>
+      <li><a href="https://orcid.org/0000-0003-0385-8363" aria-label="ORCID"><svg class="icon" aria-hidden="true"><use href="#orcid"/></svg> ORCID</a></li>
+      <li><a href="https://www.linkedin.com/in/yudabi/" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg> LinkedIn</a></li>
     </ul>
+    <div id="landscape" aria-hidden="true"></div>
   </div>
-</header>
 
-<a class="book-bar" href="ica/">
-  <span class="book-bar-kicker">Open book &middot; <span>English / 中文</span></span>
-  <span class="book-bar-title">Independent Component Analysis: From Foundations to Frontiers</span>
-  <span class="book-bar-cta">Read the book &rarr;</span>
-</a>
+  <main>
+    <section id="papers" aria-labelledby="research">
+      <div class="section-head">
+        <h2 id="research" tabindex="-1"><span class="topics-title">Research contributions</span><span class="index-title">All papers</span></h2>
+        <nav class="view" aria-label="Research view">
+          <a href="#research" class="grid-link" title="View topics" aria-label="View topics"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg> Topics</a>
+          <a href="#papers" class="list-link" title="View papers" aria-label="View papers"><svg class="icon" aria-hidden="true"><use href="#list"/></svg> Papers</a>
+        </nav>
+      </div>
+      <div class="find" hidden>
+        <label><svg class="icon" aria-hidden="true"><use href="#search"/></svg><input type="search" id="query" placeholder="Search by title, author or keyword" aria-label="Search papers"></label>
+        <span id="matches" role="status"></span>
+      </div>
+      <div class="collections">
+        <article class="topic" id="separation" tabindex="-1">
+          <nav class="trail" aria-label="Topic navigation">
+            <a href="#research"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg> All contributions</a>
+            <a href="#connectivity">Next<span> · Brain connectivity</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </nav>
+          <div class="overview">
+            <span class="ordinal">01</span>
+            <figure>
+              <a href="assets/mechanisms/separation.webp" class="enlarge" aria-label="Open the full-size diagram" title="Open the full-size diagram"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg></a>
+              <img src="assets/mechanisms/separation.webp" alt="Three mixed signals pass through a stack of matrices and emerge as distinct waveforms." width="1881" height="836">
+              <figcaption>
+                <span class="stages"><span>Mixed signals</span><span>Covariances</span><span>Sources</span></span>
+                Each matrix represents the covariance in one environment. Comparing covariance matrices reveals directions that a single recording leaves ambiguous. For Gaussian sources, every competing variance pattern contributes to the sample cost, with nearby patterns carrying more weight.
+              </figcaption>
+            </figure>
+            <h3><a href="#separation">Blind source separation</a></h3>
+            <p class="finding">Every competing source adds to the cost of separating a signal. Sources with similar variance patterns are the hardest to tell apart.</p>
+            <span class="paper-count">8 papers <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+          </div>
+          <ol class="studies">
+            <li>
+              <h4>Every Competitor Counts: The Sample Complexity of Gaussian ICA across Environments</h4>
+              <p class="authors">Yuda Bi, Yubo Guo, Jiaxiao Cai, Xiaonai Li, Zhuolin Li, Vince D. Calhoun · Manuscript</p>
+              <p>In Gaussian independent component analysis (ICA), the sum of inverse pairwise information measures the difficulty of recovering a source. Projecting all variance signatures onto one line can discard the benefit of extra environments.</p>
+              <div class="references"><a href="#riesz-energy">Earlier research note <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a> <a href="https://arxiv.org/pdf/2611.06228v1">Earlier preprint <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+            </li>
+            <li>
+              <h4>Localizing the Quadratic Pencil: Multi-Environment Source Separation Toward Linear Sample Size</h4>
+              <p class="authors">Manuscript</p>
+              <p>Successive spectral filters discard unlikely directions. Under a localization assumption, the sample size approaches linear growth with dimension for well-spread signatures in at least four environments.</p>
+            </li>
+            <li>
+              <h4>A 1/R Law for Kurtosis Contrast in Balanced Mixtures</h4>
+              <p class="authors">Yuda Bi, Wenjun Xiao, Linhao Bai, Vince D. Calhoun · IEEE Signal Processing Letters · 2026</p>
+              <p>As the effective number of independent sources grows, the largest available kurtosis contrast falls in inverse proportion to that number under balanced mixing.</p>
+              <div class="references"><a href="#kurtosis-law">Research note <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a> <a href="https://doi.org/10.1109/LSP.2026.3742750">DOI <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a> <a href="https://arxiv.org/abs/2602.22334">arXiv <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+            </li>
+            <li>
+              <h4>Zeros That Survive Mixing: Hardness and Immunity in Overcomplete ICA</h4>
+              <p class="authors">Wenjun Xiao, Yuda Bi, Hanxin Chen, Sihan Jia, Vince D. Calhoun · Manuscript</p>
+              <p>Mixing can make some signals exponentially hard to detect. Zeros of the characteristic function survive multiplication and can still reveal source directions.</p>
+              <div class="references"><a href="#zeros">Research note <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+            </li>
+            <li>
+              <h4>Normalization Mismatch in ICA and Its Orthogonalized Remedy</h4>
+              <p class="authors">Jingling Yang, Yuda Bi, Linhao Bai, Vince D. Calhoun · Manuscript</p>
+              <p>Using different observations for normalization and scoring can inflate estimation error. An orthogonalized contrast removes the first-order sensitivity to this mismatch.</p>
+              <div class="references"><a href="#normalization">Research note <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+            </li>
+            <li>
+              <h4>Sharp Two-Sided Residual Certificates for Comparing ICA Estimates Without the Sources</h4>
+              <p class="authors">Yuda Bi, Hanxin Chen, Sihan Jia, Zhaoxing Wei · Manuscript</p>
+              <p>For an orthogonal ICA model, a fourth-order residual bounds the error of a candidate separator from below and, locally, from above.</p>
+              <div class="references"><a href="#certificates">Research note <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+            </li>
+            <li>
+              <h4>Sharp A Posteriori Error Bounds for ICA Under Estimated Whitening</h4>
+              <p class="authors">Wenjun Xiao, Yuda Bi, Hanxin Chen, Vince D. Calhoun · Manuscript</p>
+              <p>A contrast gap bounds squared separation error. With a known source law, simulation gives simultaneous error intervals even when the whitening transform is estimated.</p>
+            </li>
+            <li>
+              <h4>Minimal Sharpness of Linear Networks</h4>
+              <p class="authors">Yinghao Fang, Vince D. Calhoun, Yuda Bi · Manuscript on linear models</p>
+              <p>For linear networks of any depth with positive definite input covariance, a one-variable convex problem gives the minimum sharpness and hence the limit on stable step sizes.</p>
+              <div class="references"><a href="https://arxiv.org/abs/2612.07630">Earlier preprint <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+            </li>
+          </ol>
+        </article>
 
-<blockquote class="motto">
-  <p>&ldquo;Even in the darkest of times we have the right to expect some illumination.&rdquo;</p>
-  <cite>Hannah Arendt, <i>Men in Dark Times</i> (1968)</cite>
-</blockquote>
+        <article class="topic" id="connectivity" tabindex="-1">
+          <nav class="trail" aria-label="Topic navigation">
+            <a href="#research"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg> All contributions</a>
+            <a href="#heat">Next<span> · Hidden physical dynamics</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </nav>
+          <div class="overview">
+            <span class="ordinal">02</span>
+            <figure>
+              <a href="assets/mechanisms/connectivity.webp" class="enlarge" aria-label="Open the full-size diagram" title="Open the full-size diagram"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg></a>
+              <img src="assets/mechanisms/connectivity.webp" alt="Colored regions of the cortex give rise to fMRI time series that feed into a connectivity matrix." width="1881" height="836">
+              <figcaption>
+                <span class="stages"><span>Brain maps</span><span>Time series</span><span>Connectivity</span></span>
+                A spatial template selects signals from a brain scan. Correlating those signals gives the connectivity matrix. If a network shifts relative to the template, the extracted signals mix differently and several correlations can change together.
+              </figcaption>
+            </figure>
+            <h3><a href="#connectivity">Brain connectivity</a></h3>
+            <p class="finding">A shift in the location of a brain network can mimic a change in connectivity, even across robustness checks.</p>
+            <span class="paper-count">4 papers <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+          </div>
+          <ol class="studies">
+            <li>
+              <h4>Persistence Under Robustness Checks Cannot Tell Topography from Coupling in Connectivity Group Differences</h4>
+              <p class="authors">Zhuolin Li, Jiaxiao Cai, Vince D. Calhoun, Yuda Bi · Manuscript</p>
+              <p>A spatial displacement can produce group differences that persist across analysis choices. Realigning the template helps test how much of the effect comes from location.</p>
+              <div class="references"><a href="#topography-coupling">Research note <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+            </li>
+            <li>
+              <h4>A Study’s Own Dual-Regression Maps Cannot Identify Template Mismatch</h4>
+              <p class="authors">Yuda Bi, Zhuolin Li, Jiaxiao Cai, Vince D. Calhoun · Manuscript</p>
+              <p>Dual regression reproduces the template within its own span, hiding part of the mismatch from checks that reuse the fitted maps.</p>
+              <div class="references"><a href="#template-mismatch">Research note <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+            </li>
+            <li>
+              <h4>Beyond covariance? Testing statistical-physics measures of resting-state fMRI</h4>
+              <p class="authors">Yuda Bi, Vince D. Calhoun · Manuscript</p>
+              <p>Surrogate scans that preserve lagged covariance reproduce many apparent dynamical effects. Asymmetry between signal rises and falls offers a test of what remains unexplained.</p>
+              <div class="references"><a href="#physdyn-metrics">Earlier research note <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+            </li>
+            <li>
+              <h4>Largely shared polygenic signatures of psychiatric liability in the resting-state functional connectome of UK Biobank adults</h4>
+              <p class="authors">Lisha Li, Yuda Bi, Yun-Yun Wang, Vince D. Calhoun · Manuscript</p>
+              <p>In UK Biobank adults, polygenic scores for several psychiatric conditions show weak, partly shared associations with resting-state connectivity.</p>
+            </li>
+          </ol>
+        </article>
 
-<p class="bio">I am at the <a href="https://trendscenter.org/">TReNDS Center</a>, a joint center of Georgia State University, Georgia Tech, and Emory University in Atlanta. I received my Ph.D. in Computer Science from Georgia State in 2025, advised by Vince D. Calhoun.</p>
+        <article class="topic" id="heat" tabindex="-1">
+          <nav class="trail" aria-label="Topic navigation">
+            <a href="#research"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg> All contributions</a>
+            <a href="#feedback">Next<span> · Feedback and quantization</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </nav>
+          <div class="overview">
+            <span class="ordinal">03</span>
+            <figure>
+              <a href="assets/mechanisms/heat.webp" class="enlarge" aria-label="Open the full-size diagram" title="Open the full-size diagram"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg></a>
+              <img src="assets/mechanisms/heat.webp" alt="One fluctuating force drives two trapped particles. The two tails of the filtered cross-correlation decay at different rates." width="1881" height="836">
+              <figcaption>
+                <span class="stages"><span>Shared drive</span><span>Two probes</span><span>Lagged response</span></span>
+                Two trapped probes share a fluctuating force but have independent thermal baths. Filtering both records removes the relaxation of the common force. The two tails of their cross-correlation then give the response rates needed to recover the heat released to each bath.
+              </figcaption>
+            </figure>
+            <h3><a href="#heat">Hidden physical dynamics</a></h3>
+            <p class="finding">Two probes can each appear to be in equilibrium. Their joint motion reveals how much heat each releases.</p>
+            <span class="paper-count">3 papers <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+          </div>
+          <ol class="studies">
+            <li>
+              <h4>Two probes recover the bath heat that neither reveals alone</h4>
+              <p class="authors">Yuda Bi, Vince D. Calhoun · Manuscript</p>
+              <p>A common filter and the two time directions of a cross-correlation identify the individual heat rates without calibrating the strength of the shared drive.</p>
+              <div class="references"><a href="#two-probes">Research note <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+            </li>
+            <li>
+              <h4>One exponentially relaxing coordinate and its heat reveal a hidden bath more than twice as hot</h4>
+              <p class="authors">Yuda Bi, Vince D. Calhoun · Manuscript</p>
+              <p>With conservative coupling to a single hidden bath, an exponential autocorrelation and positive heat flow into the observed bath require a hidden temperature above twice the observed temperature.</p>
+              <div class="references"><a href="#heat-threshold">Earlier research note <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+            </li>
+            <li>
+              <h4>Identifying bosonic modes from zeros of the Weyl characteristic function</h4>
+              <p class="authors">Yinghao Fang, Vince D. Calhoun, Yuda Bi · Manuscript</p>
+              <p>In a quantum optical system, zeros of the Weyl characteristic function can retain a mixing angle that the covariance misses, even under diffusive heating.</p>
+              <div class="references"><a href="https://github.com/yudabitrends/weyl-zeros-modes/releases/tag/v1.0">Code and data <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+            </li>
+          </ol>
+        </article>
 
-<p class="thesis">I study <strong class="thesis-lead">what indirect observations can reveal about hidden structure</strong>: what an observation process <b>preserves</b> and what it <b>erases</b>, what can be <b>identified</b> at all and at what sample cost, what routine analysis choices <b>cost</b>, and when a result can be <b>certified</b> without ground truth. I work on these questions in three settings:</p>
+        <article class="topic" id="feedback" tabindex="-1">
+          <nav class="trail" aria-label="Topic navigation">
+            <a href="#research"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg> All contributions</a>
+            <a href="#molecules">Next<span> · Molecular structure</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </nav>
+          <div class="overview">
+            <span class="ordinal">04</span>
+            <figure>
+              <a href="assets/mechanisms/feedback.webp" class="enlarge" aria-label="Open the full-size diagram" title="Open the full-size diagram"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg></a>
+              <img src="assets/mechanisms/feedback.webp" alt="Three sensors send binary pulses to a decoder, which estimates an angle and sends information back to guide later measurements." width="1881" height="836" loading="lazy">
+              <figcaption>
+                <span class="stages"><span>Local signals</span><span>Binary messages</span><span>Angle estimate</span></span>
+                Each sensor reduces an observation to a short message. The decoder combines the messages to estimate a direction, then sends a reply that can guide the next measurement. The value of a reply depends on what is unknown and when the decoder can respond.
+              </figcaption>
+            </figure>
+            <h3><a href="#feedback">Feedback and quantization</a></h3>
+            <p class="finding">When each sensor sends one bit, a single reply can reduce the number of measurements needed to locate a weak signal.</p>
+            <span class="paper-count">3 papers <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+          </div>
+          <ol class="studies">
+            <li>
+              <h4>The Value of Feedback in Distributed Phase Estimation With Weak Signals</h4>
+              <p class="authors">Yuda Bi, Yinghao Fang, Hanxin Chen, Vince D. Calhoun · Manuscript</p>
+              <p>Feedback can save samples when estimating an unknown direction on a circle. For two known opposite directions, it leaves the leading sample cost unchanged.</p>
+            </li>
+            <li>
+              <h4>A Half-Budget Threshold for Feedback in One-Bit Gaussian Experiments</h4>
+              <p class="authors">Manuscript</p>
+              <p>In the weak Gaussian model, adaptively timed disclosures of the full history achieve a smaller order of simulation error than prescheduled one-bit broadcasts once the limiting budget reaches half the available rounds.</p>
+            </li>
+            <li>
+              <h4>Sharp Sample Complexity and Quantization Thresholds for Planar ICA With Gram–Charlier Sources</h4>
+              <p class="authors">Yuda Bi, Yinghao Fang, Hanxin Chen, Vince D. Calhoun · Manuscript</p>
+              <p>For a planar mixture on q equally spaced lines, keeping a fixed fraction of the full-data efficiency requires a message alphabet of order √q.</p>
+            </li>
+          </ol>
+        </article>
 
-<ol class="directions" aria-label="Research directions">
-  <li>
-    <span class="dir-num">01</span>
-    <strong class="dir-title">Latent-variable models</strong>
-    <p>Mixtures of independent sources (ICA) as the main model: how much signal a mixture leaves, <b>what no estimator can recover</b>, what normalization choices cost, and how to certify an estimate without the sources.</p>
-  </li>
-  <li>
-    <span class="dir-num">02</span>
-    <strong class="dir-title">Partially observed dynamics</strong>
-    <p>Stochastic thermodynamics with hidden degrees of freedom: how much heat and dissipation a partial record can reveal, and <b>which added measurement makes them identifiable</b>.</p>
-  </li>
-  <li>
-    <span class="dir-num">03</span>
-    <strong class="dir-title">Inference in brain imaging</strong>
-    <p>What template-based fMRI connectivity analyses <b>can and cannot establish</b>, from diagnostics that are blind by construction to robustness checks that cannot tell topography from coupling, and <b>which statistical-physics metrics of resting-state signals measure anything beyond lagged covariance</b>.</p>
-  </li>
-</ol>
+        <article class="topic" id="molecules" tabindex="-1">
+          <nav class="trail" aria-label="Topic navigation">
+            <a href="#research"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg> All contributions</a>
+            <a href="#sampling">Next<span> · Generative sampling</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </nav>
+          <div class="overview">
+            <span class="ordinal">05</span>
+            <figure>
+              <a href="assets/mechanisms/molecules.webp" class="enlarge" aria-label="Open the full-size diagram" title="Open the full-size diagram"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg></a>
+              <img src="assets/mechanisms/molecules.webp" alt="A folded protein ribbon leads to a matrix of pairwise relationships and a descending eigenvalue spectrum." width="1881" height="836" loading="lazy">
+              <figcaption>
+                <span class="stages"><span>Protein folds</span><span>Distance variance</span><span>Spectrum</span></span>
+                For an ensemble of protein structures, each matrix entry measures how much the distance between two residues varies. The distribution of positive eigenvalues shows whether a few modes dominate that variation. In RNA, a related spectral approach uses contacts to score candidate folds.
+              </figcaption>
+            </figure>
+            <h3><a href="#molecules">Molecular structure</a></h3>
+            <p class="finding">A protein model can get the fold right and the flexibility wrong. Changes in pairwise distances help expose the mismatch.</p>
+            <span class="paper-count">3 papers <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+          </div>
+          <ol class="studies">
+            <li>
+              <h4>Spectral Concentration Index: Characterizing Distance Variability in Protein Ensembles</h4>
+              <p class="authors">Yuda Bi, Huaiwen Zhang, Jingnan Sun, Vince D. Calhoun · Manuscript</p>
+              <p>The concentration of the positive eigenvalues of a distance-variance matrix distinguishes some ensembles with similar geometric spread, without aligning their structures.</p>
+              <div class="references"><a href="https://arxiv.org/abs/2603.25880">Earlier preprint <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+            </li>
+            <li>
+              <h4>Generated protein ensembles with the right fold and the wrong flexibility can be flagged without simulation</h4>
+              <p class="authors">Working draft</p>
+              <p>Comparing observed distance fluctuations with predictions from an elastic network on the mean structure helps flag misplaced flexibility. The check is insensitive to errors in overall amplitude.</p>
+            </li>
+            <li>
+              <h4>SpecRNA-QA: Spectral Graph Features for Reference-free RNA 3D Quality Assessment</h4>
+              <p class="authors">Ying Zhu, Huaiwen Zhang, Vince D. Calhoun, Yuda Bi · Manuscript</p>
+              <p>Multiscale graph spectra help rank large RNA models within a known pool of predictions without using the target’s native structure. Performance drops across unfamiliar predictors.</p>
+              <div class="references"><a href="https://github.com/yudabitrends/specrnaq">Code and models <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+            </li>
+          </ol>
+        </article>
 
-<main>
+        <article class="topic" id="sampling" tabindex="-1">
+          <nav class="trail" aria-label="Topic navigation">
+            <a href="#research"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg> All contributions</a>
+            <a href="#separation">Next<span> · Blind source separation</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </nav>
+          <div class="overview">
+            <span class="ordinal">06</span>
+            <figure>
+              <a href="assets/mechanisms/sampling.webp" class="enlarge" aria-label="Open the full-size diagram" title="Open the full-size diagram"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg></a>
+              <img src="assets/mechanisms/sampling.webp" alt="Stacks of blue disks show observed counts. An orange disk on the second grid marks a generated outcome absent from the sample." width="1881" height="836" loading="lazy">
+              <figcaption>
+                <span class="stages"><span>Sample counts</span><span>Novelty rule</span><span>New draws</span></span>
+                Each square represents a possible outcome. Blue tokens record observations, and a stack marks a repeat. A generator puts probability on an empty square to produce a novel outcome. Repeated observations give it room to do this while preserving the target distribution more closely.
+              </figcaption>
+            </figure>
+            <h3><a href="#sampling">Generative sampling</a></h3>
+            <p class="finding">Repeated observations can reduce the bias of a generator that must produce outcomes absent from its training data.</p>
+            <span class="paper-count">3 papers <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+          </div>
+          <ol class="studies">
+            <li>
+              <h4>Copying Up to Coincidence: Sharp Prices of Novelty and Privacy in Generative Sampling</h4>
+              <p class="authors">Yuda Bi, Haoming Yang, Jiaxiao Cai, Zhuolin Li, Yinghao Fang, Vince D. Calhoun · Manuscript</p>
+              <p>In sparse samples, the bias cost of demanding novel outcomes falls in steps as repeated values become more likely.</p>
+            </li>
+            <li>
+              <h4>Copying Up to Coincidence: When Can One Fitted Generator Serve Multiple Releases?</h4>
+              <p class="authors">Yuda Bi, Haoming Yang, Jiaxiao Cai, Zhuolin Li, Yinghao Fang, Vince D. Calhoun · Manuscript</p>
+              <p>At the sparse transition, one fit can optimize limiting joint accuracy for both independent and coordinated pairs of draws. For triples the optimal fits can differ.</p>
+            </li>
+            <li>
+              <h4>The Price of Independence in Private Sampling</h4>
+              <p class="authors">Manuscript</p>
+              <p>Under pure differential privacy, requiring m synthetic records to be exactly independent increases the necessary sample size by a factor of order m compared with allowing dependence.</p>
+            </li>
+          </ol>
+        </article>
+      </div>
+      <p id="empty" hidden>No papers match this search. <button type="button" id="clear">Clear search</button></p>
+    </section>
 
-<h2>Papers</h2>
+    <div class="more">
+      <section id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">About me</h2>
+        <p>I work at the <a href="https://trendscenter.org/">TReNDS Center</a> in Atlanta, a collaboration between Georgia State University, Georgia Tech and Emory University. I earned my Ph.D. in Computer Science at Georgia State in 2025, advised by Vince D. Calhoun.</p>
+        <blockquote>
+          <p>“Even in the darkest of times we have the right to expect some illumination.”</p>
+          <cite>Hannah Arendt, <i>Men in Dark Times</i> (1968)</cite>
+        </blockquote>
+      </section>
+      <a class="textbook" id="teaching" href="ica/index.html">
+        <span><svg class="icon" aria-hidden="true"><use href="#book"/></svg> Open textbook · English / 中文</span>
+        <h2>Independent Component Analysis</h2>
+        <p>From Foundations to Frontiers</p>
+        <span>Read the book <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
+    </div>
 
-<nav class="toc-card" aria-label="Papers">
-  <p class="toc-group">Latent-variable models</p>
-  <ol class="toc">
-    <li><a href="#riesz-energy"><span class="toc-num">1</span><span class="toc-title">Separation Is a Riesz Energy: How Many Environments Does ICA Need?</span><span class="tag tag-new">New &middot; ICML 2027</span></a></li>
-    <li><a href="#kurtosis-law"><span class="toc-num">2</span><span class="toc-title">A 1/<var>R</var> Law for Kurtosis Contrast in Balanced Mixtures</span><span class="tag tag-pub">IEEE SPL 2026</span></a></li>
-    <li><a href="#zeros"><span class="toc-num">3</span><span class="toc-title">Zeros That Survive Mixing: Hardness and Immunity in Overcomplete ICA</span><span class="tag">Submitted &middot; IEEE SPL</span></a></li>
-    <li><a href="#normalization"><span class="toc-num">4</span><span class="toc-title">Normalization Mismatch in ICA and Its Orthogonalized Remedy</span><span class="tag">Submitted &middot; IEEE TSP</span></a></li>
-    <li><a href="#certificates"><span class="toc-num">5</span><span class="toc-title">Sharp Two-Sided Residual Certificates for Comparing ICA Estimates Without the Sources</span><span class="tag">Under review</span></a></li>
-  </ol>
-  <p class="toc-group">Partially observed dynamics</p>
-  <ol class="toc" start="6">
-    <li><a href="#heat-threshold"><span class="toc-num">6</span><span class="toc-title">Heat Constraints from Exponential Correlations and a Sharp Two-Temperature Threshold</span><span class="tag">Submitted &middot; 2026</span></a></li>
-    <li><a href="#two-probes"><span class="toc-num">7</span><span class="toc-title">Two Probes Recover the Bath Heat That Neither Reveals Alone</span><span class="tag">Submitted &middot; 2026</span></a></li>
-  </ol>
-  <p class="toc-group">Inference in brain imaging</p>
-  <ol class="toc" start="8">
-    <li><a href="#physdyn-metrics"><span class="toc-num">8</span><span class="toc-title">Statistical-Physics Metrics of Resting-State fMRI Largely Restate Its Lagged Covariance</span><span class="tag tag-new">New &middot; Nat Commun</span></a></li>
-    <li><a href="#template-mismatch"><span class="toc-num">9</span><span class="toc-title">A Study&rsquo;s Own Dual-Regression Maps Cannot Identify Template Mismatch</span><span class="tag">Submitted &middot; ISBI 2027</span></a></li>
-    <li><a href="#topography-coupling"><span class="toc-num">10</span><span class="toc-title">Persistence Under Robustness Checks Cannot Tell Topography from Coupling in Connectivity Group Differences</span><span class="tag">Submitted &middot; ISBI 2027</span></a></li>
-  </ol>
-</nav>
-
-<h2>Latent-variable models</h2>
-
-<!-- ============== 1. Separation Is a Riesz Energy ============== -->
+    <div class="notes">
+      <nav class="trail" aria-label="Research note navigation">
+        <a class="back-topic" href="#research"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg> <span>All contributions</span></a>
+        <a href="#papers">All papers <svg class="icon" aria-hidden="true"><use href="#list"/></svg></a>
+      </nav>
+      <p class="edition">Research notes · November 2026</p>
 <article class="paper" id="riesz-energy">
   <header class="paper-head">
   <h3><span class="num">1</span><span>Separation Is a Riesz Energy: How Many Environments Does ICA Need?</span></h3>
@@ -201,11 +486,10 @@
     <p class="swipe-hint">Swipe sideways for all panels, or tap to open the full figure.</p>
     <figcaption><b>Fig. 1.</b> Separation is a Riesz energy. (a) Each source is a point in the signature space; separating source <var>j</var> costs the inverse-square energy of its interactions (blue), which a quadratic pencil centred at <var>p</var><sub><var>j</var></sub> measures, while a linear pencil projects the signatures onto a line (red), where gaps are <span class="nowrap">&sim;1/<var>d</var></span>. (b) The dimension law, simulated: mean row error of joint diagonalization for random signatures at <var>n</var>&nbsp;=&nbsp;400<var>d</var>; dashed: the first-order prediction. (c) Energy per source for lattice signatures grows like <var>d</var> (<var>K</var>&nbsp;=&nbsp;2) and log&nbsp;<var>d</var> (<var>K</var>&nbsp;=&nbsp;3) and saturates (<var>K</var>&nbsp;&ge;&nbsp;4). (d) Projecting versus probing: on identical data (<var>K</var>&nbsp;=&nbsp;8, <var>n</var>&nbsp;=&nbsp;400<var>d</var>) the eigenvectors of one linear pencil degrade with <var>d</var>; joint diagonalization and the quadratic pencil do not.</figcaption>
   </figure>
-    <p class="to-top"><a href="#top">Back to top &uarr;</a></p>
+    <p class="to-top"><a href="#papers">All papers &rarr;</a></p>
   </div>
 </article>
 
-<!-- ============== 2. A 1/R Law for Kurtosis Contrast in Balanced Mixtures ============== -->
 <article class="paper" id="kurtosis-law">
   <header class="paper-head">
   <h3><span class="num">2</span><span>A 1/<var>R</var> Law for Kurtosis Contrast in Balanced Mixtures</span></h3>
@@ -243,11 +527,10 @@
     <p class="swipe-hint">Swipe sideways for all panels, or tap to open the full figure.</p>
     <figcaption><b>Fig. 1.</b> Synthetic validation. (a) Symmetric-FastICA unmixing error grows as the kurtosis gap &Delta;<var>&kappa;</var> shrinks, for 5&#8239;&times;&#8239;5 and 20&#8239;&times;&#8239;20 mixtures. (b) Balanced mixtures follow the 1/<var>R</var> law (fit <var>c</var>&nbsp;=&nbsp;1.57, <var>R</var><sup>2</sup>&nbsp;=&nbsp;0.994); unbalanced weights decay more slowly; the inset shows the <span class="nowrap"><var>&sigma;</var><sub>0</sub>/&radic;<var>T</var></span> estimator-noise crossover. (c) Purification with <var>m</var>&nbsp;=&nbsp;5 restores a contrast that does not depend on <var>R</var>. &copy; 2026 IEEE.</figcaption>
   </figure>
-    <p class="to-top"><a href="#top">Back to top &uarr;</a></p>
+    <p class="to-top"><a href="#papers">All papers &rarr;</a></p>
   </div>
 </article>
 
-<!-- ============== 3. Zeros That Survive Mixing ============== -->
 <article class="paper" id="zeros">
   <header class="paper-head">
   <h3><span class="num">3</span><span>Zeros That Survive Mixing: Hardness and Immunity in Overcomplete ICA</span></h3>
@@ -307,11 +590,10 @@
     <p class="swipe-hint">Swipe sideways for all panels, or tap to open the full figure.</p>
     <figcaption><b>Fig. 1.</b> (a) The modulus of the empirical characteristic function (log scale) for a binary target at 17&deg; among Gaussian, PAM-4, and impulsive interferers (<var>n</var>&nbsp;=&nbsp;2&#8239;&times;&#8239;10<sup>4</sup>): the zero lines of the target (dashed) and of the PAM-4 interferer (dotted) survive the other factors. (b) The aliasing barrier: exact total variation (filled) and squared Hellinger distance (open) between the configurations rotated by 0 and <var>&pi;</var>/(2<var>q</var>), for Gram&ndash;Charlier laws <var>&phi;</var><sub><var>a</var></sub> with <var>a</var>&nbsp;=&nbsp;1, 2, 4, fall exponentially in <var>q</var>. (c) RMSE against <var>n</var> with three mixed interferers: CFZ tracks the prediction of Proposition&nbsp;1, just above the oracle Cram&eacute;r&ndash;Rao bound, while SB-G, SB-T, and the kurtosis contrast level off and SB-GMM tracks CFZ.</figcaption>
   </figure>
-    <p class="to-top"><a href="#top">Back to top &uarr;</a></p>
+    <p class="to-top"><a href="#papers">All papers &rarr;</a></p>
   </div>
 </article>
 
-<!-- ============== 4. Normalization Mismatch in ICA ============== -->
 <article class="paper" id="normalization">
   <header class="paper-head">
   <h3><span class="num">4</span><span>Normalization Mismatch in ICA and Its Orthogonalized Remedy</span></h3>
@@ -387,11 +669,10 @@
     <p class="swipe-hint">Swipe sideways for all panels, or tap to open the full figure.</p>
     <figcaption><b>Fig. 1.</b> (a) A protocol gives the records three roles: <var>A</var> scores, <var>W</var> scales, <var>U</var> centers. (b) The one-unit price of common protocols for log-cosh on a shifted-exponential target, split into score exposure, scale channel, and location channel, in units of the common-sample variance; after orthogonalization only the score exposure remains. (c) Symmetric fits on the real signals with whitening on a random 10%: pairs of opposite curvature sign carry the cost.</figcaption>
   </figure>
-    <p class="to-top"><a href="#top">Back to top &uarr;</a></p>
+    <p class="to-top"><a href="#papers">All papers &rarr;</a></p>
   </div>
 </article>
 
-<!-- ============== 5. Sharp Two-Sided Residual Certificates ============== -->
 <article class="paper" id="certificates">
   <header class="paper-head">
   <h3><span class="num">5</span><span>Sharp Two-Sided Residual Certificates for Comparing ICA Estimates Without the Sources</span></h3>
@@ -448,13 +729,10 @@
     <p class="swipe-hint">Swipe sideways for all panels, or tap to open the full figure.</p>
     <figcaption><b>Fig. 1.</b> Sharp geometry. (a) Lower bound over true error for noiseless equal-magnitude rotations at angle 10<sup>&minus;4</sup>: the new bound stays within 2&#8239;&times;&#8239;10<sup>&minus;8</sup> of one, while the legacy bound decays as <span class="nowrap">1/&radic;<var>d</var></span>. (b) Upper bound over error at <var>d</var>&nbsp;=&nbsp;8 as the rotation angle shrinks: the new bound tends to 1, the legacy bound to &radic;2. (c) Certified share of the 3,360 exact-tensor comparison pairs.</figcaption>
   </figure>
-    <p class="to-top"><a href="#top">Back to top &uarr;</a></p>
+    <p class="to-top"><a href="#papers">All papers &rarr;</a></p>
   </div>
 </article>
 
-<h2>Partially observed dynamics</h2>
-
-<!-- ============== 6. Heat constraints from exponential correlations ============== -->
 <article class="paper" id="heat-threshold">
   <header class="paper-head">
   <h3><span class="num">6</span><span>Heat Constraints from Exponential Correlations and a Sharp Two-Temperature Threshold</span></h3>
@@ -500,11 +778,10 @@
     <p class="swipe-hint">Swipe sideways for both panels, or tap to open the full figure.</p>
     <figcaption><b>Fig. 3.</b> Sharp threshold at zero curvature defect and its singular limit, for independent baths, conservative forces, no external work, and one hidden temperature. (a) At positive heat and zero curvature defect, <span class="nowrap">1&nbsp;&lt; <var>R</var><sub><var>T</var></sub>&nbsp;&le; 2</span> is excluded; every <span class="nowrap"><var>R</var><sub><var>T</var></sub>&nbsp;&gt; 2</span> is realized at fixed <var>a</var>, <var>D</var><sub><var>X</var></sub>, <var>q</var>. (b) For <span class="nowrap"><var>a</var>&nbsp;=&nbsp;<var>D</var><sub><var>X</var></sub>&nbsp;=&nbsp;<var>q</var>&nbsp;=&nbsp;1</span>, the bare hidden rate <span class="nowrap"><var>B</var>/<var>a</var>&nbsp;=&nbsp;(<var>R</var><sub><var>T</var></sub>&nbsp;+&nbsp;1)/(<var>R</var><sub><var>T</var></sub>&nbsp;&minus;&nbsp;2)</span> diverges at the open endpoint.</figcaption>
   </figure>
-    <p class="to-top"><a href="#top">Back to top &uarr;</a></p>
+    <p class="to-top"><a href="#papers">All papers &rarr;</a></p>
   </div>
 </article>
 
-<!-- ============== 7. Two probes recover the bath heat ============== -->
 <article class="paper" id="two-probes">
   <header class="paper-head">
   <h3><span class="num">7</span><span>Two Probes Recover the Bath Heat That Neither Reveals Alone</span></h3>
@@ -564,13 +841,10 @@
     <p class="swipe-hint">Swipe sideways for both panels, or tap to open the full figure.</p>
     <figcaption><b>Fig. 3.</b> Exact bath heat, a kinetic lower bound, and observed irreversibility are distinct. (a) Equal-response cancellation family, <var>&beta;</var>&nbsp;=&nbsp;0.5, <span class="nowrap"><var>&alpha;</var><sub>1</sub>&nbsp;=&nbsp;<var>&alpha;</var><sub>2</sub>&nbsp;=&nbsp;<var>&alpha;</var></span>: the summed bath entropy flow is <span class="nowrap">2(<var>&alpha;</var>&nbsp;&minus;&nbsp;<var>&beta;</var>)</span>, the time-symmetric kinetic bound <var>B</var><sub>12</sub> lies below it, and the observed &Pi;<sub>12</sub> is exactly zero. (b) Fixed <span class="nowrap">(<var>&alpha;</var><sub>1</sub>, <var>&alpha;</var><sub>2</sub>, <var>&beta;</var>)&nbsp;=&nbsp;(1,&nbsp;2,&nbsp;0.5)</span> with drive coupling <var>&lambda;</var>: bath heat is quadratic in <var>&lambda;</var>, while observed information and irreversibility start at fourth order.</figcaption>
   </figure>
-    <p class="to-top"><a href="#top">Back to top &uarr;</a></p>
+    <p class="to-top"><a href="#papers">All papers &rarr;</a></p>
   </div>
 </article>
 
-<h2>Inference in brain imaging</h2>
-
-<!-- ============== 8. Statistical-physics metrics of resting-state fMRI ============== -->
 <article class="paper" id="physdyn-metrics">
   <header class="paper-head">
   <h3><span class="num">8</span><span>Statistical-Physics Metrics of Resting-State fMRI Largely Restate Its Lagged Covariance</span></h3>
@@ -610,11 +884,10 @@
     <p class="swipe-hint">Swipe sideways for all panels, or tap to open the full figure.</p>
     <figcaption><b>Fig. 8.</b> The evidence matrix. Rows are the families of statistical-physics metrics, read here on intrinsic networks from ICA, with the third-order asymmetry <var>t</var><sub>3</sub> last; columns are the read-outs, from estimator validity at known values and sensitivity to positive controls through group means, between-day reliability, reliable variance beyond the surrogates, added information, associations, within-person state changes and the same family in scalp EEG. Shading marks a detection in the direction that would add information, a partial one, a departure toward zero, an equivalence, or an unresolved, insensitive or not-evaluable cell. On these read-outs the families depart only in associations, and only turbulence&rsquo;s exceeds its surrogates; <var>t</var><sub>3</sub>, which departs in every fMRI dataset tested and in its pre-specified test, lies outside the metric set examined.</figcaption>
   </figure>
-    <p class="to-top"><a href="#top">Back to top &uarr;</a></p>
+    <p class="to-top"><a href="#papers">All papers &rarr;</a></p>
   </div>
 </article>
 
-<!-- ============== 9. A Study's Own Dual-Regression Maps Cannot Identify Template Mismatch ============== -->
 <article class="paper" id="template-mismatch">
   <header class="paper-head">
   <h3><span class="num">9</span><span>A Study&rsquo;s Own Dual-Regression Maps Cannot Identify Template Mismatch</span></h3>
@@ -679,11 +952,10 @@
     <p class="swipe-hint">Swipe sideways for all panels, or tap to open the full figure.</p>
     <figcaption><b>Fig. 2.</b> Held-out evaluation on PNC (network labels from NeuroMark 1.0). (a) Own-map check <var>r</var><sub>own</sub> against retention for the NeuroMark 1.0 family (black), the other external templates with 53 matched components (red) and with all components (hollow, arrows), and <var>P</var><sub><var>A</var></sub> (blue); <var>&rho;</var> is the Spearman correlation over the eight external templates. (b) Retention on the 20 common networks (bars), and the own-signal share computed from the set-C mean fit matrix (gray; a consistency check) and from the audit <var>G&#770;</var><sub><var>A</var></sub> (blue). (c) Cross-talk matrices of the audit, off-diagonal <var>G&#770;</var><sub><var>A</var></sub> in %, NeuroMark 1.0 below and NeuroMark 2.1 above the diagonal, NeuroMark 1.0 domains outlined; a change on <var>k</var>&ndash;<var>l</var> reaches <var>k</var>&ndash;<var>b</var> in proportion to <var>G&#770;</var><sub><var>lb</var></sub>. (d) Average precision for spillover targets among network-sharing edges for NeuroMark 1.0: flagging all edges (chance), the template&rsquo;s own spatial overlap, the audit, the semi-oracle <var>G&#770;</var><sub><var>B</var></sub> (from the injection template), and the oracle. Error bars: bootstrap 95% intervals where shown.</figcaption>
   </figure>
-    <p class="to-top"><a href="#top">Back to top &uarr;</a></p>
+    <p class="to-top"><a href="#papers">All papers &rarr;</a></p>
   </div>
 </article>
 
-<!-- ============== 9. Persistence Under Robustness Checks ============== -->
 <article class="paper" id="topography-coupling">
   <header class="paper-head">
   <h3><span class="num">10</span><span>Persistence Under Robustness Checks Cannot Tell Topography from Coupling in Connectivity Group Differences</span></h3>
@@ -763,19 +1035,15 @@
     <p class="swipe-hint">Swipe sideways for all panels, or tap to open the full figure.</p>
     <figcaption><b>Fig. 1.</b> UK Biobank pseudo-groups. (a) Left&ndash;right component of the true and the fitted group field on an axial slice. (b) Topographic contrast of each edge (paired difference with versus without the group field, in group-test SE units) before (lower triangle) and after (upper) differential alignment; NeuroMark 1.0 domains outlined. Panels (a) and (b) show the S-only arm of the block with the median removal. (c) Survival of the group contrast for the significant Both-arm edges, pooled over blocks, under thresholded DR (top) and differential alignment (bottom); values are clipped to [&minus;0.25, 1.75], and differential alignment reversed the sign of 5% of the topographic edges; dotted: median leave-one-block-out threshold; dashed: FNC shrinkage. (d) Off-target discoveries against the number of updates (mean over blocks; symmetric-log axis; dotted: three updates).</figcaption>
   </figure>
-    <p class="to-top"><a href="#top">Back to top &uarr;</a></p>
+    <p class="to-top"><a href="#papers">All papers &rarr;</a></p>
   </div>
 </article>
+    </div>
+  </main>
 
-<h2 id="teaching">Teaching</h2>
-
-<a class="book-promo" href="ica/">
-  <span class="promo-kicker">Open book &middot; English / 中文</span>
-  <span class="promo-title">Independent Component Analysis: From Foundations to Frontiers</span>
-  <span class="promo-desc">A bilingual course on ICA in fifteen chapters, from the mixing model and identifiability through contrasts, algorithms and the Cram&eacute;r&ndash;Rao bound to overcomplete and nonlinear ICA and ICA for fMRI, with exercises and solutions.</span>
-  <span class="promo-cta">Read the book &rarr;</span>
-</a>
-
+  <footer class="site-footer">
+    <details class="traffic">
+      <summary>Page views <span lang="zh-CN">访问统计</span></summary>
 <section class="visitor-stats" id="visitor-stats" aria-labelledby="visitor-stats-title" aria-busy="true">
   <div class="visitor-stats-heading">
     <h2 id="visitor-stats-title">Page views <span lang="zh-CN">访问统计</span></h2>
@@ -805,14 +1073,10 @@
   </div>
   <noscript><p class="visitor-stats-noscript">Enable JavaScript to view the live totals. <span lang="zh-CN">启用 JavaScript 后可查看实时统计。</span></p></noscript>
 </section>
-
-</main>
-
-<footer class="site-footer">
-  <p>&copy; 2026 Yuda Bi &middot; Figures are reproduced from the papers &middot; Updated November 2026</p>
-</footer>
-
+    </details>
+    <p>© 2026 Yuda Bi <span class="credit">· Topic diagrams are schematic</span></p>
+    <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
 </div>
-
 </body>
 </html>

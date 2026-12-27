@@ -7,6 +7,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 from urllib.parse import urlparse, unquote
+from xml.etree import ElementTree as ET
 import sys
 import re
 
@@ -18,7 +19,7 @@ CRITICAL_PAGES = {
     "index.html": {
         "lang": "en",
         "title": "Yuda Bi",
-        "description": "Yuda Bi studies what indirect observations can reveal about hidden structure, in latent-variable models such as ICA, partially observed stochastic dynamics, and brain-imaging analysis.",
+        "description": "Yuda Bi studies how indirect observations reveal hidden structure in signals, brain networks, physical systems and molecules, and how communication and privacy limit inference.",
     },
 }
 
@@ -271,6 +272,109 @@ def check_internal_links(errors: List[str]) -> None:
                 errors.append(f"{rel_source}: missing fragment {raw_target!r}")
 
 
+class ResearchParser(HTMLParser):
+    """Keep just the homepage elements needed to check the topic collections."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.topics: List[ET.Element] = []
+        self.notes: List[str] = []
+        self.stack: List[ET.Element] = []
+
+    def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
+        attributes = {key: value or "" for key, value in attrs}
+        if tag == "article":
+            classes = attributes.get("class", "").split()
+            if "paper" in classes:
+                self.notes.append(attributes.get("id", ""))
+            if "topic" in classes:
+                self.stack = [ET.Element(tag, attributes)]
+                self.topics.append(self.stack[0])
+        elif self.stack and tag in {"figure", "img", "figcaption", "span", "ol", "li", "h4", "a"}:
+            element = ET.SubElement(self.stack[-1], tag, attributes)
+            if tag != "img":
+                self.stack.append(element)
+
+    def handle_endtag(self, tag: str) -> None:
+        if self.stack and self.stack[-1].tag == tag:
+            self.stack.pop()
+
+    def handle_data(self, data: str) -> None:
+        if self.stack:
+            parent = self.stack[-1]
+            if len(parent):
+                parent[-1].tail = (parent[-1].tail or "") + data
+            else:
+                parent.text = (parent.text or "") + data
+
+
+def single_text(elements: List[ET.Element]) -> str:
+    """Require one element, allowing inline markup and wrapped text."""
+    return " ".join("".join(elements[0].itertext()).split()) if len(elements) == 1 else ""
+
+
+def check_research_topics(errors: List[str]) -> None:
+    path = DOCS_DIR / "index.html"
+    if not path.exists():
+        return  # Already reported by check_metadata.
+    parser = ResearchParser()
+    parser.feed(path.read_text(encoding="utf-8"))
+    parser.close()
+
+    if len(parser.topics) != 6:
+        errors.append(f"index.html: 应有 6 个研究主题，实际为 {len(parser.topics)}")
+    images: Dict[bytes, str] = {}
+    titles: Dict[str, str] = {}
+    linked_notes = set()
+    for topic in parser.topics:
+        location = f"index.html#{topic.get('id', '')}"
+        figures = topic.findall(".//figure")
+        diagrams = topic.findall(".//figure//img")
+        captions = topic.findall(".//figure/figcaption")
+        if len(figures) != 1 or len(diagrams) != 1:
+            errors.append(f"{location}: 主题必须有一张机制图")
+        else:
+            image = diagrams[0]
+            if not image.get("alt", "").strip():
+                errors.append(f"{location}: 机制图缺少 alt 文本")
+            source = resolve_docs_target(path, image.get("src", ""))
+            # Catch copies of the same artwork even if the filenames differ.
+            content = source.read_bytes() if source and source.is_file() else b""
+            if not content:
+                errors.append(f"{location}: 机制图缺少有效的站内资源")
+            elif content in images:
+                errors.append(f"{location}: 与 {images[content]} 使用了同一张机制图")
+            else:
+                images[content] = location
+        if not single_text(captions):
+            errors.append(f"{location}: 机制图需要一段非空图注")
+
+        counts = [s for s in topic.iter("span") if "paper-count" in s.get("class", "").split()]
+        declared = re.match(r"(\d+)\b", single_text(counts))
+        items = [
+            li for ol in topic.iter("ol") if "studies" in ol.get("class", "").split()
+            for li in ol.findall("li")
+        ]
+        if not items or not declared or int(declared[1]) != len(items):
+            errors.append(f"{location}: 论文计数应与非空列表一致，实际有 {len(items)} 篇")
+        for item in items:
+            title = single_text(item.findall("h4"))
+            if not title:
+                errors.append(f"{location}: 每篇论文应有一个非空标题")
+            elif title.casefold() in titles:
+                errors.append(f"{location}: 与 {titles[title.casefold()]} 重复的论文标题 {title!r}")
+            else:
+                titles[title.casefold()] = location
+            for anchor in item.iter("a"):
+                href = anchor.get("href", "")
+                if href.startswith("#"):
+                    linked_notes.add(unquote(href[1:]))
+
+    for note in parser.notes:
+        if not note or note not in linked_notes:
+            errors.append(f"index.html: 论文详解 #{note} 缺少来自主题论文列表的链接")
+
+
 def check_disallowed_snippets(errors: List[str]) -> None:
     for asset_path in iter_text_assets():
         content = asset_path.read_text(encoding="utf-8")
@@ -301,6 +405,7 @@ def main() -> int:
         check_metadata(rel_path, expected, errors)
 
     check_internal_links(errors)
+    check_research_topics(errors)
     check_disallowed_snippets(errors)
 
     if errors:

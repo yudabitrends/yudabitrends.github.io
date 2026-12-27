@@ -1,0 +1,208 @@
+/* Original, individually addressable long-form notes and formula plates. */
+.notes {
+  font: 1.0625rem/1.58 "Times New Roman", Times, serif;
+  margin: 0 auto;
+  max-width: 50rem;
+}
+.notes p {margin: 0 0 .85em}
+.notes .edition {font: 500 .9rem/1.6 var(--sans);color: var(--faint)}
+/* Inline mathematics written in HTML */
+var { font-style: italic; }
+sub, sup { font-size: 0.75em; line-height: 0; position: relative; vertical-align: baseline; }
+sup { top: -0.45em; }
+sub { top: 0.25em; }
+.ss {                     /* stacked sub- and superscript, e.g. w_j^4 */
+  display: inline-block;
+  vertical-align: -0.34em;
+  font-size: 0.75em;
+  line-height: 1;
+  margin-left: 0.04em;
+}
+.ss > sup, .ss > sub { display: block; font-size: 1em; position: static; line-height: 1; }
+.nowrap { white-space: nowrap; }
+
+/* Small capital labels */
+.display-label, .paper h4 {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Status tags */
+.tag {
+  display: inline-block;
+  padding: 0.06rem 0.55rem 0.04rem;
+  border: 1px solid var(--frame);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.tag-pub { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tag-new {
+  background: var(--emph);
+  border-color: var(--emph);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.paper {
+  margin-top: 1.5rem;
+  background: #fff;
+  border: 1px solid var(--frame);
+  border-top: 3px solid var(--accent);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  scroll-margin-top: 1.5rem;
+}
+.paper-head {
+  background: var(--head);
+  border-bottom: 1px solid var(--frame);
+  padding: 1.15rem 1.5rem 1.05rem;
+}
+.paper-body { padding: 0.25rem 1.5rem 1.25rem; }
+
+.paper h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  font-size: 1.3125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 0.5rem;
+}
+.paper h3 .num {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.9375rem;
+}
+.byline { margin-bottom: 0.2rem; }
+.byline .me { font-weight: 700; color: var(--ink); }
+.venue-line { color: var(--muted); margin-bottom: 0; }
+.venue-line .tag { margin-right: 0.45rem; position: relative; top: -0.08em; }
+.venue-line a:not(:last-child)::after {
+  content: "\00b7";
+  color: var(--faint);
+  display: inline-block;
+  padding: 0 0.45em;
+}
+.note { color: var(--muted); font-size: 0.9375rem; margin: 0.15rem 0 0; }
+
+/* Displayed formulas, on a light panel */
+.display {
+  margin: 1.25rem 0 0.4rem;
+  padding: 0.95rem 1.25rem 1.05rem;
+  background: var(--panel);
+  border: 1px solid var(--frame-soft);
+  border-radius: 4px;
+}
+.display-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0 0 0.85rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+}
+.display-label::before, .display-label::after {
+  content: "";
+  width: 2.25rem;
+  border-top: 1px solid var(--frame);
+}
+.display picture, .display > img { display: block; }
+.display img { margin: 0 auto; }
+.display .gloss {
+  max-width: 38rem;
+  margin: 0.75rem auto 0;
+  text-align: center;
+  font-size: 0.9688rem;
+  color: var(--muted);
+}
+.display .gloss + picture,
+.display .gloss + img { margin-top: 1.2rem; padding-top: 1.1rem; border-top: 1px solid var(--frame-soft); }
+
+.paper h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  line-height: 1.3;
+  margin: 1.6rem 0 0.6rem;
+}
+.paper h4::after { content: ""; flex: 1; border-top: 1px solid var(--frame-soft); }
+
+.results { margin: 0; padding-left: 1.2rem; list-style: square; }
+.results li::marker { color: var(--accent); }
+.results li + li { margin-top: 0.65rem; }
+.thm-name { font-style: italic; }
+
+/* Tables */
+details.table { margin: 1.1rem 0 0; }
+details.table > summary { cursor: pointer; color: var(--link); width: fit-content; }
+details.table[open] > summary { margin-bottom: 0.8rem; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table {
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  min-width: 100%;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+th, td { padding: 0.32rem 0.75rem 0.32rem 0; text-align: right; white-space: nowrap; vertical-align: baseline; }
+th:first-child, td:first-child { text-align: left; }
+th:last-child, td:last-child { padding-right: 0; }
+thead th { font-weight: 400; font-style: italic; border-bottom: 1px solid var(--ink); vertical-align: bottom; }
+thead th.group { text-align: center; border-bottom: 1px solid var(--rule); }
+tbody th { font-weight: 400; }
+td .pred { color: var(--muted); }
+td sup { font-size: 0.7em; }
+.table-note { color: var(--muted); font-size: 0.9375rem; margin-top: 0.6rem; }
+
+/* Figures: bled to the edges of the card so the panels keep their width */
+.figure {
+  margin: 1.5rem -1.5rem 0;
+  padding: 0.9rem 0.9rem 0.8rem;
+  border-top: 1px solid var(--frame-soft);
+  border-bottom: 1px solid var(--frame-soft);
+  border-left: 0;
+  border-right: 0;
+  border-radius: 0;
+}
+.fig-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.fig-scroll a { display: block; }
+.figure figcaption { margin-top: 0.7rem; font-size: 0.9375rem; color: var(--muted); }
+.swipe-hint { display: none; }
+
+.to-top { margin: 1rem 0 0; text-align: right; font-size: 0.875rem; }
+.to-top a { color: var(--faint); }
+.to-top a:hover { color: var(--link); }
+
+@media (max-width: 640px) {
+  .notes { font-size: 1rem; }
+  .paper-head { padding: 0.95rem 1rem 0.9rem; }
+  .paper-body { padding: 0.1rem 1rem 1rem; }
+  .paper h3 { font-size: 1.125rem; gap: 0.5rem; }
+  .paper h3 .num { width: 1.45rem; height: 1.45rem; font-size: 0.8125rem; }
+  .display { padding: 0.85rem 0.6rem 0.9rem; }
+  .figure { margin-inline: -1rem; padding: 0.6rem; }
+  .fig-scroll img { width: 40rem; max-width: none; }
+  .swipe-hint { display: block; font-size: 0.875rem; color: var(--faint); margin: 0.3rem 0 0; }
+}
+
+@media print { .to-top, .swipe-hint {display:none} .fig-scroll img {width:100% !important} }
