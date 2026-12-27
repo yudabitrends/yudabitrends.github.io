@@ -9,7 +9,8 @@
   const entries = topics.map(topic => {
     const heading = topic.querySelector('h3').textContent;
     const papers = [...topic.querySelectorAll('.studies li')].map(item => ({
-      item, text: ' ' + normalize(heading + ' ' + item.textContent)
+      // A collection's headline describes one result. Search by field across all its papers.
+      item, text: ' ' + normalize(topic.dataset.area + ' ' + item.textContent)
     }));
     return { topic, heading, papers };
   });

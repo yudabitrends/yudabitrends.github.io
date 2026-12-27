@@ -14,21 +14,21 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Yuda Bi">
   <meta property="og:description" content="Yuda Bi studies how indirect observations reveal hidden structure in signals, brain networks, physical systems and molecules, and how communication and privacy limit inference.">
-  <meta property="og:image" content="https://yuda-bi.com/assets/og-research.png">
+  <meta property="og:image" content="https://yuda-bi.com/assets/og-research.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Yuda Bi’s six research topics, from source separation to generative sampling">
+  <meta property="og:image:alt" content="Six illustrated findings by Yuda Bi and collaborators on source separation, brain imaging, heat flow, feedback, protein structure and sampling">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Yuda Bi">
   <meta name="twitter:description" content="Yuda Bi studies how indirect observations reveal hidden structure in signals, brain networks, physical systems and molecules, and how communication and privacy limit inference.">
-  <meta name="twitter:image" content="https://yuda-bi.com/assets/og-research.png">
-  <meta name="twitter:image:alt" content="Yuda Bi’s six research topics, from source separation to generative sampling">
+  <meta name="twitter:image" content="https://yuda-bi.com/assets/og-research.png?v=2">
+  <meta name="twitter:image:alt" content="Six illustrated findings by Yuda Bi and collaborators on source separation, brain imaging, heat flow, feedback, protein structure and sampling">
 
   <link rel="icon" href="assets/orbit.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css?v=20261227">
+  <link rel="stylesheet" href="assets/site.css?v=20261227b">
   <link rel="stylesheet" href="assets/visitor-stats.css?v=20261103a">
   <link rel="stylesheet" href="assets/notes.css?v=20261227">
-  <script defer src="assets/research.js?v=20261227"></script>
+  <script defer src="assets/research.js?v=20261227b"></script>
   <script defer src="assets/visitor-stats.js?v=20261103a"></script>
 
   <script type="application/ld+json">
@@ -128,10 +128,10 @@
         <span id="matches" role="status"></span>
       </div>
       <div class="collections">
-        <article class="topic" id="separation" tabindex="-1">
+        <article class="topic" id="separation" data-area="Blind source separation" tabindex="-1">
           <nav class="trail" aria-label="Topic navigation">
             <a href="#research"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg> All contributions</a>
-            <a href="#connectivity">Next<span> · Brain connectivity</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="#connectivity">Next<span> · Shifts in brain maps can mimic changes in connectivity</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           </nav>
           <div class="overview">
             <span class="ordinal">01</span>
@@ -143,8 +143,8 @@
                 Each matrix represents the covariance in one environment. Comparing covariance matrices reveals directions that a single recording leaves ambiguous. For Gaussian sources, every competing variance pattern contributes to the sample cost, with nearby patterns carrying more weight.
               </figcaption>
             </figure>
-            <h3><a href="#separation">Blind source separation</a></h3>
-            <p class="finding">Every competing source adds to the cost of separating a signal. Sources with similar variance patterns are the hardest to tell apart.</p>
+            <h3><a href="#separation">Variance profiles set the sample cost of Gaussian ICA</a></h3>
+            <p class="finding">For <var>d</var> sources with well-spaced variance profiles, we proved that the sample size scales as <var>d</var>² on a line, <var>d</var>&nbsp;log&nbsp;<var>d</var> in a plane and <var>d</var> in three or more dimensions.</p>
             <span class="paper-count">8 papers <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
           </div>
           <ol class="studies">
@@ -197,10 +197,10 @@
           </ol>
         </article>
 
-        <article class="topic" id="connectivity" tabindex="-1">
+        <article class="topic" id="connectivity" data-area="Brain connectivity" tabindex="-1">
           <nav class="trail" aria-label="Topic navigation">
             <a href="#research"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg> All contributions</a>
-            <a href="#heat">Next<span> · Hidden physical dynamics</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="#heat">Next<span> · Two probes reveal heat flow hidden from either alone</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           </nav>
           <div class="overview">
             <span class="ordinal">02</span>
@@ -212,8 +212,8 @@
                 A spatial template selects signals from a brain scan. Correlating those signals gives the connectivity matrix. If a network shifts relative to the template, the extracted signals mix differently and several correlations can change together.
               </figcaption>
             </figure>
-            <h3><a href="#connectivity">Brain connectivity</a></h3>
-            <p class="finding">A shift in the location of a brain network can mimic a change in connectivity, even across robustness checks.</p>
+            <h3><a href="#connectivity">Shifts in brain maps can mimic changes in connectivity</a></h3>
+            <p class="finding">In our semi-synthetic fMRI benchmark, 88% of the apparent connectivity differences caused by spatial shifts survived template smoothing.</p>
             <span class="paper-count">4 papers <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
           </div>
           <ol class="studies">
@@ -243,10 +243,10 @@
           </ol>
         </article>
 
-        <article class="topic" id="heat" tabindex="-1">
+        <article class="topic" id="heat" data-area="Hidden physical dynamics" tabindex="-1">
           <nav class="trail" aria-label="Topic navigation">
             <a href="#research"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg> All contributions</a>
-            <a href="#feedback">Next<span> · Feedback and quantization</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="#feedback">Next<span> · One feedback bit saves ≈4.7% of samples in a direction test</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           </nav>
           <div class="overview">
             <span class="ordinal">03</span>
@@ -258,8 +258,8 @@
                 Two trapped probes share a fluctuating force but have independent thermal baths. Filtering both records removes the relaxation of the common force. The two tails of their cross-correlation then give the response rates needed to recover the heat released to each bath.
               </figcaption>
             </figure>
-            <h3><a href="#heat">Hidden physical dynamics</a></h3>
-            <p class="finding">Two probes can each appear to be in equilibrium. Their joint motion reveals how much heat each releases.</p>
+            <h3><a href="#heat">Two probes reveal heat flow hidden from either alone</a></h3>
+            <p class="finding">Even when each probe appears to be in equilibrium, we can recover the heat each releases from the cross-correlation of their motions.</p>
             <span class="paper-count">3 papers <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
           </div>
           <ol class="studies">
@@ -284,10 +284,10 @@
           </ol>
         </article>
 
-        <article class="topic" id="feedback" tabindex="-1">
+        <article class="topic" id="feedback" data-area="Feedback and quantization" tabindex="-1">
           <nav class="trail" aria-label="Topic navigation">
             <a href="#research"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg> All contributions</a>
-            <a href="#molecules">Next<span> · Molecular structure</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="#molecules">Next<span> · A spectral index detects protein variation that RMSD misses</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           </nav>
           <div class="overview">
             <span class="ordinal">04</span>
@@ -299,8 +299,8 @@
                 Each sensor reduces an observation to a short message. The decoder combines the messages to estimate a direction, then sends a reply that can guide the next measurement. The value of a reply depends on what is unknown and when the decoder can respond.
               </figcaption>
             </figure>
-            <h3><a href="#feedback">Feedback and quantization</a></h3>
-            <p class="finding">When each sensor sends one bit, a single reply can reduce the number of measurements needed to locate a weak signal.</p>
+            <h3><a href="#feedback">One feedback bit saves ≈4.7% of samples in a direction test</a></h3>
+            <p class="finding">We proved this gain over the best fixed schedule for one-bit sensors locating a weak signal’s direction within a semicircle with 75% success.</p>
             <span class="paper-count">3 papers <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
           </div>
           <ol class="studies">
@@ -322,10 +322,10 @@
           </ol>
         </article>
 
-        <article class="topic" id="molecules" tabindex="-1">
+        <article class="topic" id="molecules" data-area="Molecular structure" tabindex="-1">
           <nav class="trail" aria-label="Topic navigation">
             <a href="#research"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg> All contributions</a>
-            <a href="#sampling">Next<span> · Generative sampling</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="#sampling">Next<span> · Sample collisions can cancel the first-order bias of novelty</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           </nav>
           <div class="overview">
             <span class="ordinal">05</span>
@@ -337,8 +337,8 @@
                 For an ensemble of protein structures, each matrix entry measures how much the distance between two residues varies. The distribution of positive eigenvalues shows whether a few modes dominate that variation. In RNA, a related spectral approach uses contacts to score candidate folds.
               </figcaption>
             </figure>
-            <h3><a href="#molecules">Molecular structure</a></h3>
-            <p class="finding">A protein model can get the fold right and the flexibility wrong. Changes in pairwise distances help expose the mismatch.</p>
+            <h3><a href="#molecules">A spectral index detects protein variation that RMSD misses</a></h3>
+            <p class="finding">Across 110 NMR ensembles, our index detected differences in how distances between residues fluctuate, even after matching overall structural spread.</p>
             <span class="paper-count">3 papers <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
           </div>
           <ol class="studies">
@@ -362,10 +362,10 @@
           </ol>
         </article>
 
-        <article class="topic" id="sampling" tabindex="-1">
+        <article class="topic" id="sampling" data-area="Generative sampling" tabindex="-1">
           <nav class="trail" aria-label="Topic navigation">
             <a href="#research"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg> All contributions</a>
-            <a href="#separation">Next<span> · Blind source separation</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="#separation">Next<span> · Variance profiles set the sample cost of Gaussian ICA</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           </nav>
           <div class="overview">
             <span class="ordinal">06</span>
@@ -377,8 +377,8 @@
                 Each square represents a possible outcome. Blue tokens record observations, and a stack marks a repeat. A generator puts probability on an empty square to produce a novel outcome. Repeated observations give it room to do this while preserving the target distribution more closely.
               </figcaption>
             </figure>
-            <h3><a href="#sampling">Generative sampling</a></h3>
-            <p class="finding">Repeated observations can reduce the bias of a generator that must produce outcomes absent from its training data.</p>
+            <h3><a href="#sampling">Sample collisions can cancel the first-order bias of novelty</a></h3>
+            <p class="finding">In a sparse, near-uniform model, half the outputs can be new without first-order bias once the chance of a repeated outcome reaches 50%.</p>
             <span class="paper-count">3 papers <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
           </div>
           <ol class="studies">
